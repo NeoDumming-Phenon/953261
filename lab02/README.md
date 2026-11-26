@@ -18,12 +18,12 @@ npm start        # Part D — the daily report
 
 ## My own function (Part D)
 
-_Name of your function, what it returns, and which array methods it uses._
+`itemsWithTag(menu, tag)` returns the names of menu items that include the requested tag. It uses `filter` to keep matching items and `map` to return their names.
 
 ## What I learned today
 
-_Write 2–3 sentences in your own words: when would you use map, filter, find and reduce?_
+I use `map` to transform each array item, and `filter` to keep only items that meet a condition. I use `find` when I need one matching item, and `reduce` when I need to combine an array into a single result, such as a total. Review and reword this section so it reflects what you learned and can explain in your own words.
 
 ## AI-use statement
 
-_Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+I used an AI assistant to help debug `orderTotal` and implement and explain the report and `itemsWithTag` function. I reviewed the changes and will make sure I can explain them.

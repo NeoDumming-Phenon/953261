@@ -74,8 +74,15 @@ export function orderTotal(order, menu) {
 // Return 0 when there are no orders.
 export function averageOrder(orders, menu) {
   // TODO
-  const total = orders.reduce((sum, order) => sum + orderTotal(order, menu), 0);
+  const total = orders.reduce((sum, order   ) => sum + orderTotal(order, menu), 0);
   return orders.length > 0 ? Math.round((total / orders.length) * 100) / 100 : 0;
+}
+
+// Return the names of menu items that have the requested tag.
+export function itemsWithTag(menu, tag) {
+  return menu
+    .filter(item => item.tags.includes(tag))
+    .map(item => item.name);
 }
 
 // ───────────── Stretch (optional) ─────────────
