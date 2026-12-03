@@ -27,7 +27,7 @@ function addPrices(priceText1, priceText2) {
 
 // Bug 5 — gives the wrong answer. Rewrite it with reduce (no for loop).
 function average(nums) {
-  const sum = nums.reduce((acc, n) => acc + n, 0);
+  const sum = nums.reduce((total, n) => total + n, 0);
   return sum / nums.length;
 }
 

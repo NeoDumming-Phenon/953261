@@ -2,7 +2,7 @@
 // Run:  npm start
 import { menu } from "./data/menu.js";
 import { orders } from "./data/orders.js";
-import { menuLine, orderTotal, averageOrder, itemsWithTag} from "./src/cafe.js";
+import { menuLine, orderTotal, averageOrder, itemsWithTag, bestSeller, namesByCategory} from "./src/cafe.js";
 
 console.log("=== Kad Café menu ===");
 menu.forEach((item) => console.log(menuLine(item)));
@@ -25,3 +25,13 @@ console.log("\n=== Spicy items ===");
 let itemsWithTagNames = itemsWithTag(menu, "spicy");
 
 itemsWithTagNames.forEach((name) => console.log(name));
+
+
+const bestSellerName = bestSeller(orders, menu);
+console.log("\n=== Best seller ===");
+console.log(bestSellerName);
+
+
+const namesByCategoryResult = namesByCategory(menu);
+console.log("\n=== Names by category ===");
+console.log(namesByCategoryResult);
