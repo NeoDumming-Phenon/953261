@@ -22,7 +22,6 @@ function showMenu(category) {
 async function start() {
   // TODO 1 — put "Loading menu…" in the status element (textContent)
   status.textContent = "Loading menu…";
-
   try {
     // TODO 2 — await getPageData(), then:
     //   · shop name → shopName,  "Nimman, Chiang Mai · open 08:00–18:00 · <message>" → shopInfo
@@ -35,7 +34,6 @@ async function start() {
     menu = menuItems;
     showMenu("all");
     status.textContent = "";
-    
   } catch (err) {
     // TODO 3 — show "Sorry, the menu could not be loaded (HTTP 500). Please try again later."
     //   in the status element, and add the class "error" to it (classList.add)
@@ -68,5 +66,6 @@ buttons.forEach(button => {
       weather.textContent = "Weather is not available right now.";
     }
   }
+  
   showWeather();
 start();

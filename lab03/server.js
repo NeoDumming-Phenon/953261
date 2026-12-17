@@ -105,6 +105,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     }
     throw err;
   });
+  
   app.listen(port, () => {
     console.log(`Kad Café server: http://localhost:${port}${slow ? "   (SLOW: API waits 2 s)" : ""}${broken ? "   (BROKEN: API returns 500)" : ""}`);
     console.log("Stop it with Ctrl + C\n");

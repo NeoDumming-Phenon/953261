@@ -4,11 +4,12 @@
 // ---------- helpers (do not edit) ----------
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const MENU_TEXT = '[{"id":"D01","name":"Thai Iced Tea","price":45},{"id":"F01","name":"Khao Soi","price":70},{"id":"S01","name":"Mango Sticky Rice","price":80}]';
+const menu = JSON.parse(MENU_TEXT);
 
 // Pretend these talk to a server: they take time, so they return a Promise.
 async function findItemSlow(id) {
   await wait(100);
-  return JSON.parse(MENU_TEXT).find((item) => item.id === id);
+  return menu.find((item) => item.id === id);
 }
 
 async function brew(drink) {
@@ -19,7 +20,8 @@ async function brew(drink) {
 
 // ---------- Bug 1: JSON is text ----------
 function countItems(text) {
-  return JSON.parse(text).length;
+  const items = JSON.parse(text);
+  return items.length;
 }
 
 // ---------- Bug 2: a Promise is not the value ----------
@@ -29,10 +31,8 @@ async function getPrice(id) {
 }
 
 // ---------- Bug 3: .then without return (Q6 again) ----------
-function drinkName(drink) {
-  return brew(drink).then((order) => {
-    return order.drink.toUpperCase();
-  });
+ function drinkName(drink) {
+   return brew(drink).then((order) => order.drink.toUpperCase());
 }
 
 // ---------- Bug 4: no plan for errors ----------

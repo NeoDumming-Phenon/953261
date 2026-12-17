@@ -32,13 +32,12 @@ export async function getItem(id, base = "") {
 //   Returns { shop, menu }
 export async function getPageData(base = "") {
   // TODO Task 4
- const[shop, menu] = await Promise.all(
-                    [
-                      getJSON(`${base}/api/shop`),
-                      getJSON(`${base}/api/menu`)
+  const urls =  [
+                getJSON(`${base}/api/shop`),
+                getJSON(`${base}/api/menu`)
                     ]
-                  )
-    return {shop, menu};
+ const[shop, menu] = await Promise.all(urls)
+ return {shop, menu};
 }
 
 // Task 8 (Part D, solo) — current weather in Chiang Mai from the public Open-Meteo API.
@@ -51,6 +50,7 @@ export async function getWeather() {
   // TODO Task 8
   const data = await getJSON(WEATHER_URL);
   
+  /// array destructuring to get the current weather data 
   return {
     temperature: data.current.temperature_2m,
     humidity: data.current.relative_humidity_2m,
