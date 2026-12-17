@@ -104,6 +104,7 @@ app.get("/api/orders", (req, res) => {
   if(orders.length === 0){
     return res.json([]);
   }
+  
   res.json(orders);
 });
 
