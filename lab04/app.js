@@ -41,22 +41,32 @@ app.get("/api/shop", (req, res) => {
 //   Hint: req.query.category is undefined when there is no ?category=
 // TODO Task 3
 
-// app.get("/api/menu", (req, res) => {
-//   const { category } = req.query;
+app.get("/api/menu", (req, res) => {
+  const { category } = req.query;
 
-//   if(!category){
-//     res.json(menu);
-//   }
-//   else {
-//     const filtered = menu.filter((item) => item.category === category);
-//     res.json(filtered);
-//   } 
-// });
+  if(!category){
+    res.json(menu);
+  }
+  else {
+    const filtered = menu.filter((item) => item.category === category);
+    res.json(filtered);
+  } 
+});
 
 // Task 4 — GET /api/menu/F01 → one item · unknown id → 404 { error: "No menu item with id X99" }
 //   Hint: menu.find, then  return  the 404 answer
 // TODO Task 4
 
+app.get("/api/menu/:id", (req, res) => {
+  const { id } = req.params;
+  const item = menu.find((item) => item.id === id);
+
+  if(!item){
+    return res.status(404).json({ error: `No menu item with id ${id}` });
+  }
+  
+  res.json(item);
+});
 // Task 5b — POST /api/orders with the body { "itemId": "D01", "qty": 2 }
 //   unknown itemId                       → 400 { error: "..." }
 //   qty is not a whole number, or is < 1 → 400 { error: "..." }      Hint: Number.isInteger(qty)
