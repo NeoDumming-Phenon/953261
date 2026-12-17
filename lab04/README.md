@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Name** | _your full name_ |
-| **Nickname** | _your nickname_ |
-| **Student ID** | _6xxxxxxxx_ |
+| **Name** | YE ZAW WIN |
+| **Nickname** | NEO |
+| **Student ID** | 692115511 |
 | **Section** | 701 |
 
 ## How to run
@@ -21,19 +21,24 @@ npm start        # http://localhost:3000   (stop with Ctrl + C)
 
 | Request | Answer |
 |---|---|
-| `GET /api/shop` | 200, the shop |
-| _add one row for each of your routes_ | |
+| `GET /api/shop` | 200, the shop details |
+| `GET /api/menu` | 200, the café menu |
+| `POST /api/orders` | 201, the newly created order |
+| `GET /api/orders/:id` | 200, the requested order; 404 if it does not exist |
 
 ## Screenshot
-
 _Order two items on your page and take a screenshot: save it as `screenshot.png` in lab04 and it shows here._
+![orders img](image.png)
 
 ![My Kad Café order page](screenshot.png)
+![my kad cafe page](image-1.png)
+
 
 ## What I learned today
-
 _Write 2–3 sentences in your own words: what is the difference between 400 and 404? Why are your orders gone after a restart?_
 
+I learned how to use express package node.js and handle url routes more gracefully and impeccably with express. I was also able to learn middleware to try to next request if current request is leaned toward error.
 ## AI-use statement
-dfdfdfd
 _Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+
+ChatGPT for handling errors.
