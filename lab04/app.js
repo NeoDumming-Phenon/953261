@@ -9,7 +9,6 @@ const menu = JSON.parse(await readFile(new URL("./data/menu.json", import.meta.u
 const shop = JSON.parse(await readFile(new URL("./data/shop.json", import.meta.url), "utf8")); // one object
 
 let orders = []; // in memory: empty again after every restart (a database comes in Week 8)
-let nextId = 1; // the id of the next order
 
 export const app = express();
 app.use(logger);
@@ -24,9 +23,6 @@ app.get("/api/hello", (req, res) => {
 // TODO Task 1
 
 app.use(express.static("public"));
-
-// Task 5a — read JSON request bodies into req.body. It must be ABOVE the routes that use req.body.
-// TODO Task 5a
 
 app.use(express.json());
 
@@ -64,22 +60,58 @@ app.get("/api/menu/:id", (req, res) => {
   if(!item){
     return res.status(404).json({ error: `No menu item with id ${id}` });
   }
-  
+
   res.json(item);
 });
+
+// Task 5a — read JSON request bodies into req.body. It must be ABOVE the routes that use req.body.
+// TODO Task 5a
+
 // Task 5b — POST /api/orders with the body { "itemId": "D01", "qty": 2 }
 //   unknown itemId                       → 400 { error: "..." }
 //   qty is not a whole number, or is < 1 → 400 { error: "..." }      Hint: Number.isInteger(qty)
 //   OK → save it in orders and answer 201 with { id: 1, itemId: "D01", name: "Thai Iced Tea", qty: 2, total: 90 }
 //   Start with:  const { itemId, qty } = req.body ?? {};
-// TODO Task 5b
+app.post("/api/orders", (req, res) => {
+  const { itemId, qty } = req.body ?? {}; /// if req.body is undefined, it will replace with empty obj
+
+  const item = menu.find((menuItem) => menuItem.id === itemId);
+  if (!item) {
+    return res.status(400).json({ error: `Unknown menu item: ${itemId}` });
+  }
+
+  if (!Number.isInteger(qty) || qty < 1) {
+    return res.status(400).json({ error: "qty must be a positive whole number" });
+  }
+
+  const order = {
+    id: orders.length + 1,
+    itemId: item.id,
+    name: item.name,
+    qty,
+    total: item.price * qty,
+  };
+  orders.push(order);
+
+  return res.status(201).json(order);
+});
+
 
 // Task 6 — GET /api/orders → all orders (an empty array at the start)
 // TODO Task 6
 
-// Task 8 (Part D, solo) — DELETE /api/orders/1 → 204, no body · unknown id → 404 { error: "..." }
-// TODO Task 8
+app.get("/api/orders", (req, res) => {
+  if(orders.length === 0){
+    return res.json([]);
+  }
+  res.json(orders);
+});
 
 // Task 7 — any other /api address → 404 { error: "No route GET /api/pizza" }.  Keep it LAST.
 //   Hint: app.use("/api", (req, res) => { … })   req.method   req.originalUrl
 // TODO Task 7
+
+
+
+// Task 8 (Part D, solo) — DELETE /api/orders/1 → 204, no body · unknown id → 404 { error: "..." }
+// TODO Task 8
